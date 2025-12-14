@@ -1,0 +1,125 @@
+select * from sales; 
+select * from Products;
+--Retrieve the sale_id and total_price from the 
+--Sales table for sales made on January 3, 2024.
+
+--select sale_id,total_price from sales where sale_date ='2024-01-03'
+
+-- Retrieve the product_id and product_name from the Products
+-- table for products with a unit_price greater than $100.
+select product_id,product_name from Products where unit_price>100;
+
+select sum(total_price) as revenue from sales;
+--Calculate the average unit_price of products in the Products table.
+select avg(unit_price) from Products
+--Calculate the total quantity_sold from the Sales table.
+select * from sales; 
+select * from Products;
+
+select sum(quantity_sold) as tatalSals from Sales;
+--Count Sales Per Day from the Sales table
+select count(quantity_sold) as PerDayCount,sale_date  from sales group by 
+sale_date order by sale_date;
+--Retrieve product_name and unit_price from the Products
+-- table with the Highest Unit Price
+select product_name,max(unit_price) from products
+group by product_name order by 2 desc limit 1;
+--or
+select product_name,unit_price from products
+order by 2 desc limit 1
+--Retrieve the sale_id, product_id, and total_price from the Sales
+-- table for sales with a quantity_sold greater than 4.
+
+select sale_id, product_id,total_price from Sales
+where quantity_sold>4;
+--Retrieve the product_name and unit_price from the Products 
+--table, ordering the results by unit_price in descending order.
+select product_name,unit_price from Products
+order by 2 desc;
+-- Retrieve the total_price of all sales, 
+--rounding the values to two decimal places.
+select round(sum(total_price),2) as rounded_total_price from sales;
+
+
+SELECT TO_CHAR(ROUND(SUM(total_price), 2), 'FM9999999990.00') AS total_sales_rounded
+FROM sales;
+
+
+-- Calculate the average total_price of sales in the Sales table.
+select To_char(avg(total_price),'FM9999999990.FM9999999990') as avg from sales;
+
+--Retrieve the sale_id and sale_date from the Sales table, 
+--formatting the sale_date as 'YYYY-MM-DD'.
+select sale_id, to_char(sale_date,'DD-YYYY-MM') from Sales;
+--Calculate the total revenue generated from sales of products
+-- in the 'Electronics' category.
+
+select sum(unit_price) from products where category ='Electronics'
+--Calculate the total revenue generated from sales of 
+--products in the 'Electronics' category.
+
+select sum(s.total_price)--, p.product_name 
+from sales s join Products p on 
+s.product_id=p.product_id where p.category ='Electronics' 
+
+--Retrieve the product_name and unit_price from the Products table, 
+--filtering the unit_price to show only values between $20 and $600.
+select product_name,unit_price from Products where unit_price between 20 
+and  600 
+select * from sales;
+select * from Products;
+--Retrieve the product_name and category from the Products table,
+-- ordering the results by category in ascending order.
+
+select product_name,category from Products order by 2 asc;
+--Calculate the total quantity_sold of products in the 'Electronics' category.
+select sum(quantity_sold) from sales s join 
+products p on s.product_id =p.product_id where p.category ='Electronics'
+--Retrieve the product_name and total_price from the Sales table, 
+--calculating the total_price as quantity_sold multiplied by unit_price.
+
+select p.product_name,total_price,
+s.quantity_sold*p.unit_price as full_total_priceas
+from sales s join products p on 
+s.product_id =p.product_id ;
+
+--Identify the Most Frequently Sold 
+--Product from Sales table
+
+select product_id ,count(*)  from sales
+group by product_id
+order by 2 desc;
+
+--Find the Products Not Sold from Products table
+
+--Calculate the total revenue generated 
+--from sales for each product category.
+select sum(p.unit_price*s.quantity_sold) as total_revenue,
+p.category
+
+from sales s join products p on 
+s.product_id =p.product_id   group by 2;
+
+
+select sum(s.total_price),p.category  
+from sales s join products p on 
+s.product_id =p.product_id group by 2;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
